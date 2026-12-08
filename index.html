@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio and developer blog of S Rohit Kumar, 3rd Semester B.Tech CSE student at REVA University, Bengaluru."
+  />
+  <title>S Rohit Kumar — Developer Portfolio</title>
+  <style>
+    :root {
+      --bg-primary: #05040a;
+      --bg-surface: rgba(12, 10, 21, 0.84);
+      --bg-surface-hover: rgba(16, 12, 28, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-accent: rgba(216, 180, 254, 0.65);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #a855f7;
+      --accent-hover: #c084fc;
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-pill: 9999px;
+      --max-width: 960px;
+      --transition: 180ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #05040a;
+      background-image:
+        radial-gradient(
+          ellipse 72% 170px at 50% 0%,
+          rgba(243, 232, 255, 0.36) 0%,
+          rgba(168, 85, 247, 0.42) 38%,
+          transparent 75%
+        ),
+        radial-gradient(
+          ellipse 95% 330px at 50% 0%,
+          rgba(168, 85, 247, 0.44) 0%,
+          rgba(59, 7, 100, 0.55) 52%,
+          transparent 84%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(243, 232, 255, 0.24) 0%,
+          rgba(168, 85, 247, 0.3) 85px,
+          rgba(59, 7, 100, 0.38) 220px,
+          rgba(5, 4, 10, 0) 470px
+        );
+      background-repeat: no-repeat;
+      background-size: 100% 520px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 1px solid transparent;
+      box-shadow: none;
+      transition:
+        background 250ms ease,
+        border-color 250ms ease,
+        backdrop-filter 250ms ease,
+        -webkit-backdrop-filter 250ms ease;
+    }
+
+    .site-nav.scrolled {
+      background: rgba(15, 10, 30, 0.22);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-bottom: 1px solid rgba(216, 180, 254, 0.16);
+    }
+
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-shadow: 0 1px 10px rgba(5, 4, 10, 0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.72);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-shadow: 0 1px 10px rgba(5, 4, 10, 0.85);
+      padding: 0.25rem 0;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--accent);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-hover);
+      font-weight: 600;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.75);
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.25rem 0 3.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #f3e8ff;
+      background-color: rgba(12, 10, 21, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(216, 180, 254, 0.36);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2.15rem, 5vw, 3.15rem);
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1.85rem;
+      max-width: 44rem;
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-md);
+      transition: transform var(--transition), background-color var(--transition),
+        border-color var(--transition), color var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #05040a;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    main section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 5.5rem;
+    }
+
+    main section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    /* Animated Edge-Glow Properties */
+    @property --drift-x {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 0%;
+    }
+
+    @property --drift-y {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: 0%;
+    }
+
+    @property --drift-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes edgeGlowDrift {
+      0% {
+        --drift-x: -5%;
+        --drift-y: -4%;
+        --drift-angle: -14deg;
+      }
+      50% {
+        --drift-x: 5%;
+        --drift-y: 4%;
+        --drift-angle: 14deg;
+      }
+      100% {
+        --drift-x: -3%;
+        --drift-y: 5%;
+        --drift-angle: -8deg;
+      }
+    }
+
+    /* Frosted Glass Cards with Drifting Purple Edge Glow */
+    .about-card,
+    .project-card,
+    .skill-group,
+    .contact-card {
+      --glow-x: 88%;
+      --glow-y: 102%;
+      --glow-angle: 145deg;
+      --glow-duration: 11s;
+      --glow-delay: 0s;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: transparent;
+      background-image:
+        radial-gradient(
+          ellipse 66% 54% at calc(var(--glow-x) + var(--drift-x)) calc(var(--glow-y) + var(--drift-y)),
+          rgba(233, 213, 255, 0.22) 0%,
+          rgba(168, 85, 247, 0.22) 38%,
+          rgba(76, 29, 149, 0.18) 62%,
+          transparent 80%
+        ),
+        linear-gradient(
+          calc(var(--glow-angle) + var(--drift-angle)),
+          rgba(12, 10, 21, 0) 42%,
+          rgba(76, 29, 149, 0.24) 78%,
+          rgba(168, 85, 247, 0.2) 100%
+        ),
+        linear-gradient(rgba(12, 10, 21, 0.88), rgba(12, 10, 21, 0.88)),
+        linear-gradient(
+          calc(var(--glow-angle) + var(--drift-angle)),
+          rgba(255, 255, 255, 0.1) 0%,
+          rgba(168, 85, 247, 0.3) 56%,
+          rgba(216, 180, 254, 0.68) 100%
+        );
+      background-origin: padding-box, padding-box, padding-box, border-box;
+      background-clip: padding-box, padding-box, padding-box, border-box;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid transparent;
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 10px 28px -12px rgba(76, 29, 149, 0.52),
+        0 4px 18px -6px rgba(168, 85, 247, 0.24);
+      animation: edgeGlowDrift var(--glow-duration) ease-in-out var(--glow-delay) infinite alternate;
+      transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 240ms ease;
+    }
+
+    /* Varied default edge/corner positions per card */
+    .about-card {
+      --glow-x: 88%;
+      --glow-y: 102%;
+      --glow-angle: 145deg;
+      --glow-duration: 10.5s;
+      --glow-delay: -2s;
+    }
+
+    .project-card:nth-child(1) {
+      --glow-x: 12%;
+      --glow-y: -2%;
+      --glow-angle: 325deg;
+      --glow-duration: 9.5s;
+      --glow-delay: -4s;
+    }
+
+    .project-card:nth-child(2) {
+      --glow-x: 102%;
+      --glow-y: 48%;
+      --glow-angle: 90deg;
+      --glow-duration: 12s;
+      --glow-delay: -1.5s;
+    }
+
+    .project-card:nth-child(3) {
+      --glow-x: 14%;
+      --glow-y: 102%;
+      --glow-angle: 215deg;
+      --glow-duration: 11s;
+      --glow-delay: -6s;
+    }
+
+    .project-card:nth-child(4) {
+      --glow-x: 88%;
+      --glow-y: -2%;
+      --glow-angle: 35deg;
+      --glow-duration: 13s;
+      --glow-delay: -3.5s;
+    }
+
+    .project-card:nth-child(5) {
+      --glow-x: -2%;
+      --glow-y: 55%;
+      --glow-angle: 270deg;
+      --glow-duration: 10s;
+      --glow-delay: -7s;
+    }
+
+    .skill-group:nth-child(1) {
+      --glow-x: 85%;
+      --glow-y: -2%;
+      --glow-angle: 35deg;
+      --glow-duration: 11.5s;
+      --glow-delay: -5s;
+    }
+
+    .skill-group:nth-child(2) {
+      --glow-x: 50%;
+      --glow-y: 103%;
+      --glow-angle: 180deg;
+      --glow-duration: 9s;
+      --glow-delay: -2.5s;
+    }
+
+    .skill-group:nth-child(3) {
+      --glow-x: -2%;
+      --glow-y: 45%;
+      --glow-angle: 270deg;
+      --glow-duration: 13.5s;
+      --glow-delay: -8s;
+    }
+
+    .contact-card {
+      --glow-x: 16%;
+      --glow-y: 102%;
+      --glow-angle: 215deg;
+      --glow-duration: 12.5s;
+      --glow-delay: -4.5s;
+    }
+
+    /* Interactive Cursor-Spotlight Overlay */
+    .about-card::before,
+    .project-card::before,
+    .skill-group::before,
+    .contact-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(168, 85, 247, 0.14),
+        transparent 70%
+      );
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 250ms ease;
+    }
+
+    .about-card::after,
+    .project-card::after,
+    .skill-group::after,
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image:
+        radial-gradient(
+          ellipse 74% 62% at calc(var(--glow-x) + var(--drift-x)) calc(var(--glow-y) + var(--drift-y)),
+          rgba(233, 213, 255, 0.34) 0%,
+          rgba(168, 85, 247, 0.34) 40%,
+          rgba(76, 29, 149, 0.24) 64%,
+          transparent 82%
+        ),
+        linear-gradient(
+          calc(var(--glow-angle) + var(--drift-angle)),
+          rgba(12, 10, 21, 0) 32%,
+          rgba(76, 29, 149, 0.38) 74%,
+          rgba(168, 85, 247, 0.34) 100%
+        );
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 240ms ease;
+    }
+
+    .about-card:hover,
+    .project-card:hover,
+    .skill-group:hover,
+    .contact-card:hover {
+      transform: translateY(-4px);
+      background-image:
+        radial-gradient(
+          ellipse 66% 54% at calc(var(--glow-x) + var(--drift-x)) calc(var(--glow-y) + var(--drift-y)),
+          rgba(233, 213, 255, 0.22) 0%,
+          rgba(168, 85, 247, 0.22) 38%,
+          rgba(76, 29, 149, 0.18) 62%,
+          transparent 80%
+        ),
+        linear-gradient(
+          calc(var(--glow-angle) + var(--drift-angle)),
+          rgba(12, 10, 21, 0) 42%,
+          rgba(76, 29, 149, 0.24) 78%,
+          rgba(168, 85, 247, 0.2) 100%
+        ),
+        linear-gradient(rgba(12, 10, 21, 0.88), rgba(12, 10, 21, 0.88)),
+        linear-gradient(
+          calc(var(--glow-angle) + var(--drift-angle)),
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(168, 85, 247, 0.48) 56%,
+          rgba(233, 213, 255, 0.92) 100%
+        );
+      box-shadow:
+        0 18px 38px -12px rgba(76, 29, 149, 0.72),
+        0 8px 26px -6px rgba(168, 85, 247, 0.48);
+    }
+
+    .about-card:hover::before,
+    .project-card:hover::before,
+    .skill-group:hover::before,
+    .contact-card:hover::before {
+      opacity: 1;
+    }
+
+    .about-card:hover::after,
+    .project-card:hover::after,
+    .skill-group:hover::after,
+    .contact-card:hover::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-card,
+      .project-card,
+      .skill-group,
+      .contact-card {
+        animation: none;
+      }
+    }
+
+    /* About Section */
+    .about-card {
+      padding: 1.65rem 1.75rem;
+    }
+
+    .about-card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+      line-height: 1.8;
+    }
+
+    .about-card p + p {
+      margin-top: 1rem;
+    }
+
+    /* Projects & Coursework Artifacts */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 700px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-card--featured {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.4rem 1.5rem;
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      letter-spacing: 0.02em;
+    }
+
+    .project-title {
+      margin: 0 0 0.65rem;
+      font-size: 1.14rem;
+      font-weight: 650;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      margin: 0 0 1.25rem;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 0.25rem;
+      transition: gap var(--transition), color var(--transition);
+    }
+
+    .project-link:hover {
+      gap: 0.65rem;
+      color: var(--accent-hover);
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 720px) {
+      .skills-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .skill-group {
+      padding: 1.35rem 1.4rem;
+    }
+
+    .skill-group-title {
+      margin: 0 0 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .skill-tag {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: rgba(5, 4, 10, 0.68);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.8rem;
+    }
+
+    /* Contact & Career Goal Section */
+    .contact-card {
+      padding: 1.65rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .goal-text {
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: rgba(5, 4, 10, 0.68);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 1.1rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: border-color var(--transition), color var(--transition),
+        transform var(--transition);
+    }
+
+    .contact-link:hover {
+      border-color: var(--border-accent);
+      color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .contact-link svg,
+    .project-link svg {
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-top {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+
+    .footer-top:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+
+      main section {
+        padding: 2.5rem 0;
+      }
+
+      .about-card,
+      .contact-card,
+      .project-card,
+      .skill-group {
+        padding: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>s-rohit-kumar</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="container">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-eyebrow">B.Tech CSE · REVA University, Bengaluru</div>
+      <h1 id="hero-name">S Rohit Kumar</h1>
+      <p class="hero-subtitle">
+        3rd Semester B.Tech CSE Student at REVA University, Bengaluru | Full-Stack &amp; Algorithmic Problem Solver
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+      </div>
+    </section>
+
+    <main>
+      <section id="about" aria-labelledby="about-heading">
+        <div class="section-header">
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+        <div class="about-card">
+          <p>
+            I am a 2nd-year (3rd Semester) Computer Science and Engineering student at REVA University, Bengaluru, focused on full-stack web development, data structures, and building practical real-world prototypes. Alongside coursework and daily algorithmic practice, I enjoy turning ideas into clean, working software and sharpening my engineering fundamentals.
+          </p>
+          <p>
+            Outside the classroom, I actively organize technical events and hackathons with Team OS Code and FACE Forum at REVA University to foster hands-on peer learning. I am currently seeking software engineering or full-stack internship opportunities where I can contribute to production codebases and grow alongside experienced mentors.
+          </p>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 id="projects-heading" class="section-title">Projects &amp; Coursework Artifacts</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Git &amp; Workflow</div>
+              <h3 class="project-title">Hello World — Git &amp; GitHub Foundations</h3>
+              <p class="project-desc">
+                Initialized my first version-controlled repository while setting up VS Code, Git, and GitHub workflows.
+              </p>
+            </div>
+            <a
+              class="project-link"
+              href="https://github.com/Rohitkumarsrk/hello-world"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View Repository</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Collaboration</div>
+              <h3 class="project-title">Collaborative Pair Programming (Live Share &amp; GitLens)</h3>
+              <p class="project-desc">
+                Practiced real-time pair programming, repository debugging, and commit history inspection with a classmate using VS Code Live Share and GitLens.
+              </p>
+            </div>
+            <a
+              class="project-link"
+              href="https://github.com/Rohitkumarsrk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub Profile</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Python &amp; DSA</div>
+              <h3 class="project-title">LeetCode Algorithmic Solutions</h3>
+              <p class="project-desc">
+                Documented Python solutions for core data structures and algorithmic problems with clean, readable implementations.
+              </p>
+            </div>
+            <a
+              class="project-link"
+              href="https://github.com/Rohitkumarsrk/leetcode-solutions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View Solutions</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div>
+              <div class="project-meta">Complexity Analysis</div>
+              <h3 class="project-title">HackerRank 3rd-Sem Algorithmic Portfolio</h3>
+              <p class="project-desc">
+                Solved and documented 5 core algorithmic challenges (Diagonal Difference, Dynamic Array, Time Conversion, Compare the Triplets, Sparse Arrays) with time/space complexity analysis and submission proofs.
+              </p>
+            </div>
+            <a
+              class="project-link"
+              href="https://github.com/Rohitkumarsrk/HackerRank-3rdSem-Portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View Portfolio</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card project-card--featured">
+            <div>
+              <div class="project-meta">Full-Stack Prototype</div>
+              <h3 class="project-title">PulseFit — Gym Management Web App</h3>
+              <p class="project-desc">
+                Full-stack web prototype built with HTML, CSS, JavaScript, and Supabase, deployed on Vercel.
+              </p>
+            </div>
+            <a
+              class="project-link"
+              href="https://pulsefit-app-five.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Visit Live App</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <h2 id="skills-heading" class="section-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3 class="skill-group-title">Languages</h3>
+            <ul class="skill-list">
+              <li class="skill-tag">Python</li>
+              <li class="skill-tag">C</li>
+              <li class="skill-tag">Java</li>
+              <li class="skill-tag">JavaScript</li>
+              <li class="skill-tag">SQL / MySQL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Web &amp; Cloud</h3>
+            <ul class="skill-list">
+              <li class="skill-tag">HTML5</li>
+              <li class="skill-tag">CSS3</li>
+              <li class="skill-tag">React (Vite)</li>
+              <li class="skill-tag">Supabase</li>
+              <li class="skill-tag">Vercel</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-title">Tools &amp; Workflow</h3>
+            <ul class="skill-list">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">GitHub</li>
+              <li class="skill-tag">VS Code</li>
+              <li class="skill-tag">GitLens</li>
+              <li class="skill-tag">Live Share</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title">Career Goal &amp; Contact</h2>
+        </div>
+
+        <div class="contact-card">
+          <p class="goal-text">
+            Seeking a Software Engineering or Full-Stack Developer Internship to contribute to real-world codebases and grow under experienced engineering mentors.
+          </p>
+          <div class="contact-links">
+            <a
+              class="contact-link"
+              href="https://github.com/Rohitkumarsrk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              class="contact-link"
+              href="https://www.linkedin.com/in/rohit-kumar-s-srk010/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>S Rohit Kumar · 3rd Semester B.Tech CSE, REVA University</span>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const header = document.querySelector(".site-nav");
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const anchorLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
+      const sections = navLinks
+        .map((link) => {
+          const id = link.getAttribute("href").slice(1);
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      const SCROLL_DURATION = 600;
+      let animationFrameId = null;
+
+      function getHeaderOffset() {
+        return header ? header.getBoundingClientRect().height + 24 : 24;
+      }
+
+      function updateNavbarScrolled() {
+        if (!header) return;
+        header.classList.toggle("scrolled", window.scrollY > 24);
+      }
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function cancelScrollAnimation() {
+        if (animationFrameId !== null) {
+          window.cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+          root.style.scrollBehavior = "";
+        }
+      }
+
+      function smoothScrollTo(targetY, duration) {
+        cancelScrollAnimation();
+
+        const startY = window.scrollY;
+        const maxScrollY = Math.max(0, root.scrollHeight - window.innerHeight);
+        const clampedTargetY = Math.min(Math.max(0, targetY), maxScrollY);
+        const distance = clampedTargetY - startY;
+
+        if (Math.abs(distance) < 1) {
+          window.scrollTo(0, clampedTargetY);
+          updateActiveOnScroll();
+          return;
+        }
+
+        // Disable native CSS smooth scrolling during JS frame steps to avoid stutter.
+        root.style.scrollBehavior = "auto";
+        const startTime = performance.now();
+
+        function step(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutCubic(progress);
+
+          window.scrollTo(0, startY + distance * eased);
+
+          if (progress < 1) {
+            animationFrameId = window.requestAnimationFrame(step);
+          } else {
+            animationFrameId = null;
+            root.style.scrollBehavior = "";
+            updateActiveOnScroll();
+          }
+        }
+
+        animationFrameId = window.requestAnimationFrame(step);
+      }
+
+      function setActiveLink(activeId) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute("href") === "#" + activeId;
+          link.classList.toggle("active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function updateActiveOnScroll() {
+        if (!sections.length) return;
+
+        const scrollY = window.scrollY;
+        const headerOffset = getHeaderOffset();
+        const atBottom =
+          window.innerHeight + scrollY >= root.scrollHeight - 4;
+
+        if (atBottom) {
+          setActiveLink(sections[sections.length - 1].id);
+          return;
+        }
+
+        const probe = scrollY + headerOffset + 32;
+        let currentId = "";
+
+        for (const section of sections) {
+          if (probe >= section.offsetTop) {
+            currentId = section.id;
+          }
+        }
+
+        setActiveLink(currentId);
+      }
+
+      anchorLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const hash = link.getAttribute("href");
+          if (!hash || hash === "#") return;
+
+          const target = document.querySelector(hash);
+          if (!target) return;
+
+          event.preventDefault();
+          const targetTop =
+            hash === "#top"
+              ? 0
+              : target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
+
+          smoothScrollTo(targetTop, SCROLL_DURATION);
+
+          if (history.replaceState) {
+            history.replaceState(null, "", hash);
+          }
+
+          if (navLinks.includes(link)) {
+            setActiveLink(hash.slice(1));
+          }
+        });
+      });
+
+      window.addEventListener("wheel", cancelScrollAnimation, { passive: true });
+      window.addEventListener("touchstart", cancelScrollAnimation, { passive: true });
+
+      let ticking = false;
+      function onScroll() {
+        updateNavbarScrolled();
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveOnScroll();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      updateNavbarScrolled();
+      updateActiveOnScroll();
+
+      // Randomize each card's edge-glow anchor, drift duration, and stagger delay
+      const edgePresets = [
+        { x: 88, y: 102, angle: 145 },
+        { x: 12, y: -2, angle: 325 },
+        { x: 14, y: 102, angle: 215 },
+        { x: 88, y: -2, angle: 35 },
+        { x: 102, y: 50, angle: 90 },
+        { x: -2, y: 50, angle: 270 },
+        { x: 50, y: 103, angle: 180 },
+        { x: 50, y: -3, angle: 0 },
+      ];
+
+      const cards = Array.from(
+        document.querySelectorAll(".about-card, .project-card, .skill-group, .contact-card")
+      );
+
+      // Shuffle presets so adjacent cards get distinct edge/corner positions
+      const shuffled = edgePresets.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      cards.forEach((card, index) => {
+        const preset = shuffled[index % shuffled.length];
+        const jitterX = (Math.random() - 0.5) * 6;
+        const jitterY = (Math.random() - 0.5) * 6;
+        const jitterAngle = (Math.random() - 0.5) * 14;
+        const duration = 8 + Math.random() * 6;
+        const delay = -(Math.random() * duration);
+
+        card.style.setProperty("--glow-x", (preset.x + jitterX).toFixed(1) + "%");
+        card.style.setProperty("--glow-y", (preset.y + jitterY).toFixed(1) + "%");
+        card.style.setProperty("--glow-angle", (preset.angle + jitterAngle).toFixed(1) + "deg");
+        card.style.setProperty("--glow-duration", duration.toFixed(2) + "s");
+        card.style.setProperty("--glow-delay", delay.toFixed(2) + "s");
+
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
